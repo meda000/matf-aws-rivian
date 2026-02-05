@@ -1,0 +1,24 @@
+{
+  "name": "matf-rvtech-awscloud-2025",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meda000/MATF-RVTECH-AWSCLOUD-2025.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/meda000/MATF-RVTECH-AWSCLOUD-2025/issues"
+  },
+  "homepage": "https://github.com/meda000/MATF-RVTECH-AWSCLOUD-2025#readme",
+  "devDependencies": {
+    "serverless": "^4.31.2",
+    "serverless-localstack": "^1.3.1"
+  }
+}
