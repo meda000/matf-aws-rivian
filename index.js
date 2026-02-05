@@ -1,7 +1,10 @@
 const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
-const { DynamoDBDocumentClient, QueryCommand } = require('@aws-sdk/lib-dynamodb');
+const { DynamoDBDocumentClient, QueryCommand, BatchWriteCommand, ScanCommand } = require('@aws-sdk/lib-dynamodb');
 
+const OCM_API_KEY = process.env.OCM_API_KEY;
+const OCM_URL = process.env.OCM_URL;
 const TABLE_NAME = process.env.CHARGERS_TABLE;
+const BATCH_SIZE = 25;
 
 // Konfiguracija DynamoDB klijenta za LocalStack
 const DYNAMODB_ENDPOINT = process.env.LOCALSTACK_HOSTNAME
@@ -69,8 +72,9 @@ exports.getChargersByTown = async (event) => {
   }
 };
 
-exports.syncOCMdata = async () => {
+exports.syncOCMdata = async (event) => {
   console.log("Fetching OCM chargers...");
+  console.log('Event:', JSON.stringify(event, null, 2));
 
   try {
     // Preuzmi podatke sa OCM API-ja
@@ -190,7 +194,7 @@ exports.syncOCMdata = async () => {
 
     return {
       statusCode: 200,
-      headers: { 'Access-Control-Allow-Origin': 'http://punjaci-website.s3-website.localhost.localstack.cloud:4566' },
+      headers: corsHeaders,
       body: JSON.stringify({
         message: "OCM data synced to DynamoDB",
         count: items.length,
@@ -202,7 +206,7 @@ exports.syncOCMdata = async () => {
     console.error("Error syncing OCM data:", error);
     return {
       statusCode: 500,
-      headers: { 'Access-Control-Allow-Origin': 'http://punjaci-website.s3-website.localhost.localstack.cloud:4566' },
+      headers: corsHeaders,
       body: JSON.stringify({ error: error.message }),
     };
   }

@@ -1,6 +1,6 @@
 service: punjaci                    		# Naziv serverless aplikacije/servisa
 frameworkVersion: "4"               		# Verzija Serverless Framework-a
-# useDotenv: true                     		# Učitaj varijable iz .env fajla
+useDotenv: true                     		# Učitaj varijable iz .env fajla
 
 plugins:
   - serverless-localstack           		# Plugin koji omogućava deploy na LocalStack
@@ -11,9 +11,9 @@ provider:
   region: us-east-1                 		# AWS region za deploy
   environment:                      		# Environment varijable dostupne Lambda funkcijama
     # OCM_API_KEY: ${env:OCM_API_KEY}   # API ključ za Open Charge Map (iz .env fajla)
-    OCM_API_KEY: '69d86e58-df21-406b-b837-cc07c35ddd41'   # API ključ za Open Charge Map
-    OCM_URL: 'https://api.openchargemap.io/v3/poi'        # URL za OCM API
-    CHARGERS_TABLE: Chargers        		# Naziv DynamoDB tabele
+    OCM_API_KEY: ${env:OCM_API_KEY}     # API ključ za Open Charge Map (iz .env fajla)
+    OCM_URL: ${env:OCM_URL}             # URL za OCM API (iz .env fajl)
+    CHARGERS_TABLE: ${env:CHARGERS_TABLE}        		# Naziv DynamoDB tabele
 
 functions:                          		# Sekcija koja definiše Lambda funkcije
   syncOCMdata:                      		# Naziv funkcije (logički ID)
