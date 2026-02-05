@@ -4,7 +4,7 @@ services:
     ports:
       - "127.0.0.1:4566:4566"
     environment:
-      - SERVICES=lambda,s3,dynamodb,apigateway,cloudformation,iam,logs,ssm
+      - SERVICES=lambda,s3,dynamodb,apigateway,cloudformation,iam,logs,ssm,events
     volumes:
       - "./localstack_data:/var/lib/localstack"
       - "/var/run/docker.sock:/var/run/docker.sock"
